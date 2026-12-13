@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Sidevev — See It. Imagine It. Build It.</title>
+<meta name="description" content="Turn your ideas into stunning websites with the power of AI. No coding required.">
+<meta name="theme-color" content="#030308">
+<link rel="preload" href="assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2714%27 fill=%27%238b5cf6%27/%3E%3C/svg%3E">
+</head>
+<body>
+<div class="nebula" aria-hidden="true"></div>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="fallback" id="fallback" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="logo" href="#top" aria-label="Sidevev home"><span class="mark"></span>SIDEVEV</a>
+  <button class="nav-cta" data-open-form>Create your website</button>
+</header>
+
+<main id="top">
+  <section class="stage hero" id="hero">
+    <p class="kicker">AI website builder</p>
+    <h1 class="hero-title"><span>See It.</span> <span>Imagine It.</span> <span class="gold">Build It.</span></h1>
+    <p class="lead">Hundreds of website possibilities are floating around you. Scroll to explore.</p>
+    <div class="scroll-cue" aria-hidden="true"><span></span></div>
+  </section>
+
+  <section class="stage" id="see">
+    <div class="glass reveal small">
+      <p class="step-label">01 — See It</p>
+      <p class="panel-text">Restaurants, shops, studios, clinics, craftsmen. Every business and every style, already in motion.</p>
+    </div>
+  </section>
+
+  <section class="stage right" id="imagine">
+    <div class="glass reveal">
+      <p class="step-label">02 — Imagine It</p>
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><b>Describe your idea</b><span>Tell us about your business in a few sentences.</span></li>
+        <li><b>See your preview</b><span>Get a real preview of your new website.</span></li>
+        <li><b>Pay only if you love it</b><span>No risk. Then one simple monthly plan for hosting and care.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="stage left" id="build">
+    <div class="glass reveal wide">
+      <p class="step-label">03 — Build It</p>
+      <h2>Simple pricing</h2>
+      <div class="plans">
+        <div class="plan"><h3>Start</h3><p class="price">1 990 kr</p><p class="sub">setup</p><p class="monthly">+ 249 kr / month</p></div>
+        <div class="plan featured"><h3>Pro</h3><p class="price">4 990 kr</p><p class="sub">setup</p><p class="monthly">+ 449 kr / month</p></div>
+        <div class="plan"><h3>Business</h3><p class="price">8 990 kr</p><p class="sub">setup</p><p class="monthly">+ 799 kr / month</p></div>
+      </div>
+      <p class="fine">Prices in NOK, excluding VAT (MVA).</p>
+    </div>
+  </section>
+
+  <section class="stage final" id="final">
+    <div class="final-inner">
+      <h2 class="final-title">YOUR NEXT WEBSITE STARTS HERE.</h2>
+      <p class="final-sub">Turn your ideas into stunning websites with the power of AI. No coding required.</p>
+      <button class="mega-btn" data-open-form><span>CREATE YOUR WEBSITE</span></button>
+      <p class="final-support">Your vision. Your design. Your website. Built in minutes.</p>
+    </div>
+    <footer class="foot">© 2026 Sidevev · All businesses shown are fictional examples.</footer>
+  </section>
+</main>
+
+<dialog class="form-dialog" id="intake" aria-labelledby="intake-title">
+  <form id="intake-form" method="dialog" novalidate>
+    <button type="button" class="close" aria-label="Close" data-close>×</button>
+    <div class="form-body">
+      <h2 id="intake-title">Create your website</h2>
+      <p class="form-lead">Tell us about your idea. You will see a preview before you pay anything.</p>
+      <label>Your name<input name="name" autocomplete="name" required></label>
+      <label>Business name<input name="business" autocomplete="organization" required></label>
+      <label>Category
+        <select name="category" required>
+          <option value="">Choose a category</option>
+          <option>Restaurant / café</option><option>Hair &amp; beauty</option><option>Craftsman / construction</option>
+          <option>Plumber / electrician</option><option>Car workshop</option><option>Health / dentist / fitness</option>
+          <option>Accounting / consulting</option><option>Online shop</option><option>Photography / creative</option>
+          <option>Cleaning</option><option>Other</option>
+        </select>
+      </label>
+      <label>Describe your idea<textarea name="idea" rows="4" required placeholder="What does your business do, and what should the website help you with?"></textarea></label>
+      <div class="two">
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+        <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+      </div>
+      <p class="form-error" id="form-error" role="alert" hidden>Please fill in all fields with a valid email.</p>
+      <button type="submit" class="mega-btn small"><span>Send my idea</span></button>
+      <p class="privacy">No payment details needed. Demo version: your answers stay in this browser only.</p>
+    </div>
+    <div class="thanks" hidden>
+      <div class="check">✓</div>
+      <h2>Thank you!</h2>
+      <p>We have received your idea. Your preview is on its way. We will contact you by email.</p>
+      <button type="button" class="mega-btn small" data-close><span>Close</span></button>
+    </div>
+  </form>
+</dialog>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
