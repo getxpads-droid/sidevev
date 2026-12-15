@@ -17,3 +17,9 @@ body.legal-page{min-height:100vh}
 .legal-nav{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;margin-top:26px;font-size:14px}
 .legal-nav a{color:rgba(255,255,255,.65);text-decoration:none}
 .legal-nav a:hover{color:#fff}
+/* language switch on legal pages */
+.legal-page .lang-switch{display:flex;align-items:center;gap:2px;margin-left:auto;padding:4px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16)}
+.legal-page .lang-switch span{color:rgba(226,232,255,.4);font-size:12px}
+.legal-page .lang-switch button{border:0;background:transparent;color:rgba(226,232,255,.75);font:600 13px Inter,system-ui,sans-serif;letter-spacing:.06em;padding:6px 10px;border-radius:999px;cursor:pointer;min-width:36px}
+.legal-page .lang-switch button[aria-pressed="true"]{background:linear-gradient(100deg,#355fd6,#6d4fd1);color:#fff}
+.legal-page .lang-switch button:focus-visible{outline:2px solid #e8c27a;outline-offset:2px}

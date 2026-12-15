@@ -7,14 +7,14 @@
 <title>Personvernerklæring / Privacy policy — Sidevev</title>
 <meta name="theme-color" content="#030308">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2714%27 fill=%27%238b5cf6%27/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=1797375355">
-<link rel="stylesheet" href="legal.css">
+<link rel="stylesheet" href="styles.css?v=1797375774">
+<link rel="stylesheet" href="legal.css?v=1797375774">
 </head>
 <body class="legal-page">
 <div class="nebula" aria-hidden="true"></div>
 <header class="nav">
-  <a class="logo" href="index.html" aria-label="Sidevev home"><span class="mark"></span>SIDEVEV</a>
-  <div class="lang-toggle" role="group" aria-label="Språk / Language"><button type="button" data-lang="nb" aria-pressed="true">Norsk</button><button type="button" data-lang="en" aria-pressed="false">English</button></div>
+  <a class="logo" href="index.html" aria-label="Sidevev – forside" data-aria-nb="Sidevev – forside" data-aria-en="Sidevev home"><span class="mark"></span>SIDEVEV</a>
+  <div class="lang-switch" role="group" aria-label="Velg språk" data-aria-nb="Velg språk" data-aria-en="Choose language"><button type="button" data-lang="nb" aria-pressed="true" lang="nb" aria-label="Norsk">NO</button><span aria-hidden="true">/</span><button type="button" data-lang="en" aria-pressed="false" lang="en" aria-label="English">EN</button></div>
 </header>
 <main class="legal">
   <article class="glass legal-doc" data-doc="nb" lang="nb">
@@ -25,8 +25,8 @@
     <p><span data-company="name">[Firmanavn]</span> driver tjenesten Sidevev og er behandlingsansvarlig for personopplysningene som beskrives her. Sidevev lager nettsider for bedrifter.</p>
     <ul class="co"><li>Behandlingsansvarlig / Controller: <span data-company="name">[Firmanavn]</span></li><li>Org.nr.: <span data-company="orgnr">[Org.nr.]</span></li><li>Adresse / Address: <span data-company="address">[Adresse]</span></li><li>Telefon / Phone: <a data-company-link="phone"><span data-company="phone">[Telefon]</span></a></li><li>E-post / Email: <a data-company-link="email"><span data-company="email">[E-post]</span></a></li></ul>
     <h2>2. Hvilke opplysninger samler vi inn?</h2>
-    <p>Når du fyller ut skjemaet «Create your website», oppgir du:</p>
-    <ul><li>navn</li><li>bedriftsnavn</li><li>kategori (type virksomhet)</li><li>beskrivelse av ideen din</li><li>e-postadresse</li><li>telefonnummer</li><li>valgt pakke (valgfritt)</li></ul>
+    <p>Når du fyller ut skjemaet «Start prosjektet ditt», oppgir du:</p>
+    <ul><li>navn</li><li>bedriftsnavn</li><li>bransje (type virksomhet)</li><li>beskrivelse av ideen din</li><li>e-postadresse</li><li>telefonnummer</li><li>valgt pakke (valgfritt)</li></ul>
     <p>Vi ber ikke om betalingsopplysninger i skjemaet. Ikke skriv sensitive opplysninger i beskrivelsen.</p>
     <h2>3. Hvorfor behandler vi opplysningene?</h2>
     <p>For å svare på henvendelsen din, utarbeide et designforslag og gi deg et tilbud.</p>
@@ -56,7 +56,7 @@
     <p><span data-company="name">[Firmanavn]</span> operates the Sidevev service and is the controller of the personal data described here. Sidevev builds websites for businesses.</p>
     <ul class="co"><li>Controller: <span data-company="name">[Firmanavn]</span></li><li>Org. no.: <span data-company="orgnr">[Org.nr.]</span></li><li>Address: <span data-company="address">[Adresse]</span></li><li>Phone: <a data-company-link="phone"><span data-company="phone">[Telefon]</span></a></li><li>Email: <a data-company-link="email"><span data-company="email">[E-post]</span></a></li></ul>
     <h2>2. What data do we collect?</h2>
-    <p>When you fill in the “Create your website” form, you provide:</p>
+    <p>When you fill in the “Start your project” form, you provide:</p>
     <ul><li>your name</li><li>business name</li><li>category (type of business)</li><li>description of your idea</li><li>email address</li><li>phone number</li><li>selected package (optional)</li></ul>
     <p>We do not ask for payment details in the form. Please do not include sensitive information in the description.</p>
     <h2>3. Why do we process the data?</h2>
@@ -79,20 +79,26 @@
     <p>See the <a href="cookies.html">cookies page</a>.</p>
 
   </article>
-  <nav class="legal-nav" aria-label="Legal"><a href="index.html">← Sidevev</a><a href="personvern.html">Personvern / Privacy</a><a href="vilkar.html">Salgsvilkår / Terms</a><a href="cookies.html">Cookies</a></nav>
+  <nav class="legal-nav" aria-label="Juridisk informasjon" data-aria-nb="Juridisk informasjon" data-aria-en="Legal"><a href="index.html">← Sidevev</a><a href="personvern.html"><span lang="nb" data-only="nb">Personvern</span><span lang="en" data-only="en">Privacy</span></a><a href="vilkar.html"><span lang="nb" data-only="nb">Salgsvilkår</span><span lang="en" data-only="en">Terms</span></a><a href="cookies.html"><span lang="nb" data-only="nb">Informasjonskapsler</span><span lang="en" data-only="en">Cookies</span></a></nav>
 </main>
-<script src="company.js?v=1797375355"></script>
+<script src="company.js?v=1797375774"></script>
 <script>
 (function(){
-  var btns=document.querySelectorAll('.lang-toggle button');
-  function set(l){
+  /* Same language choice as the main page (localStorage 'sidevev-lang'); Norwegian by default. */
+  var KEY='sidevev-lang';
+  var btns=document.querySelectorAll('.lang-switch button');
+  function set(l, save){
     document.querySelectorAll('[data-doc]').forEach(function(d){d.hidden = d.getAttribute('data-doc')!==l;});
     btns.forEach(function(b){b.setAttribute('aria-pressed', String(b.dataset.lang===l));});
     document.documentElement.lang = l;
-    try{history.replaceState(null,'','#'+l);}catch(e){}
+    document.querySelectorAll('[data-only]').forEach(function(e){e.hidden = e.getAttribute('data-only')!==l;});
+    document.querySelectorAll('[data-aria-'+l+']').forEach(function(e){e.setAttribute('aria-label', e.getAttribute('data-aria-'+l));});
+    if(save){ try{localStorage.setItem(KEY,l);}catch(e){} }
   }
-  btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.lang);});});
-  var h=(location.hash||'').slice(1); if(h==='en'||h==='nb') set(h);
+  btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.lang, true);});});
+  var stored='nb'; try{ if(localStorage.getItem(KEY)==='en') stored='en'; }catch(e){}
+  var h=(location.hash||'').slice(1);
+  set((h==='en'||h==='nb')?h:stored, false);
 })();
 </script>
 </body>
