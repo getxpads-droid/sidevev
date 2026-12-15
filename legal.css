@@ -23,3 +23,8 @@ body.legal-page{min-height:100vh}
 .legal-page .lang-switch button{border:0;background:transparent;color:rgba(226,232,255,.75);font:600 13px Inter,system-ui,sans-serif;letter-spacing:.06em;padding:6px 10px;border-radius:999px;cursor:pointer;min-width:36px}
 .legal-page .lang-switch button[aria-pressed="true"]{background:linear-gradient(100deg,#355fd6,#6d4fd1);color:#fff}
 .legal-page .lang-switch button:focus-visible{outline:2px solid #e8c27a;outline-offset:2px}
+/* polish: focus + touch targets */
+:focus-visible{outline:2px solid #e8c27a;outline-offset:3px}
+.legal-nav a{display:inline-flex;align-items:center;min-height:44px}
+.legal-page .logo{display:inline-flex;align-items:center;min-height:44px}
+@media (pointer:coarse),(max-width:860px){.legal-page .lang-switch button{min-width:44px;min-height:44px}}

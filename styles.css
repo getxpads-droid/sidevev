@@ -286,3 +286,36 @@ html.sheet-open,html.sheet-open body{overflow:hidden}
 /* keep section labels clear of the fixed header when jumping to anchors */
 section[id]{scroll-margin-top:84px}
 @media (max-width:720px){#build{padding-top:16vh}}
+
+/* ---- UI/UX polish pass (UI UX Pro Max checklist): contrast, focus, touch targets, type scale, safe areas ---- */
+html{scroll-padding-top:96px}
+a,button,summary,select,input,textarea{-webkit-tap-highlight-color:rgba(232,194,122,.18)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+.form-dialog input:focus-visible,.form-dialog select:focus-visible,.form-dialog textarea:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+/* contrast: footer and form privacy note were ~3.2–3.7:1 */
+.foot{color:rgba(232,237,255,.72)}
+.privacy{color:rgba(232,237,255,.72)}
+.privacy a{color:rgba(232,237,255,.9)}
+/* typography scale: no text below 12px */
+.best-label,.badge{font-size:12px}
+.care-opt,.foot-co{font-size:12px}
+/* CTA hierarchy: primary actions lift slightly on hover/press */
+.quote-btn.primary,.mega-btn,.send-btn{transition:transform .2s ease,box-shadow .25s ease,filter .2s ease}
+.quote-btn.primary:hover,.mega-btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.quote-btn:active,.mega-btn:active,.nav-cta:active,.more-btn:active{transform:translateY(0) scale(.985)}
+/* touch targets on phones (iOS 44pt guidance) */
+@media (pointer:coarse),(max-width:860px){
+ .logo{min-height:44px}
+ .lang-switch button{min-width:44px;min-height:44px}
+ .lang-switch{padding:3px}
+ .nav-cta{min-height:44px}
+ .nav-links a{display:inline-flex;align-items:center;min-height:44px}
+ .quote-btn,.more-btn{min-height:44px}
+ .foot-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+ .faq summary{min-height:48px}
+ .close{min-width:44px;min-height:44px}
+ .form-dialog input,.form-dialog select,.form-dialog textarea{min-height:46px;font-size:16px}
+}
+@media (max-width:860px){.nav{padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:12px}}
+
+.care-label{font-size:12px}
