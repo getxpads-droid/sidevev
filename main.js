@@ -12,6 +12,7 @@ const dlg = document.getElementById('intake');
 const form = document.getElementById('intake-form');
 document.querySelectorAll('[data-open-form]').forEach(b => b.addEventListener('click', () => {
   form.querySelector('.form-body').hidden = false; form.querySelector('.thanks').hidden = true;
+  form.elements.package.value = b.dataset.package || '';
   if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
 }));
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
@@ -20,7 +21,7 @@ form.addEventListener('submit', e => {
   e.preventDefault();
   const err = document.getElementById('form-error');
   const data = Object.fromEntries(new FormData(form).entries());
-  const ok = Object.values(data).every(v => String(v).trim()) && /.+@.+\..+/.test(data.email);
+  const ok = Object.entries(data).every(([k, v]) => k === 'package' || String(v).trim()) && /.+@.+\..+/.test(data.email);
   if (!ok) { err.hidden = false; return; }
   err.hidden = true;
   try { const list = JSON.parse(localStorage.getItem('sidevev-intake') || '[]'); list.push({ ...data, at: new Date().toISOString() }); localStorage.setItem('sidevev-intake', JSON.stringify(list)); } catch (_) {}
@@ -28,12 +29,28 @@ form.addEventListener('submit', e => {
   form.querySelector('.form-body').hidden = true; form.querySelector('.thanks').hidden = false;
 });
 
+/* With more content sections, map page progress so the final composition completes exactly when
+   the final section fills the viewport (camera journey 0 -> 0.86 before it, 0.86 -> 1 across it). */
+let finalStart = 0.8;
+function measureFinal() {
+  const f = document.getElementById('final'), max = document.documentElement.scrollHeight - innerHeight;
+  finalStart = max > 0 ? Math.min(0.98, Math.max(0.05, (f.offsetTop - innerHeight * 0.6) / max)) : 1;
+  return finalStart;
+}
+function storyProgress(p) {
+  const fs = finalStart;
+  if (p <= fs) return 0.86 * (p / fs);
+  return 0.86 + 0.14 * Math.min(1, (p - fs) / Math.max(1e-6, 1 - fs));
+}
+measureFinal();
+addEventListener('resize', measureFinal); addEventListener('load', measureFinal);
+window.__story = () => ({ finalStart, target });
 const gsap = window.gsap, ST = window.ScrollTrigger;
 let target = 0, vel = 0;
 if (gsap && ST) {
   gsap.registerPlugin(ST);
   ST.create({ trigger: document.documentElement, start: 'top top', end: 'bottom bottom',
-    onUpdate: s => { target = s.progress; vel = s.getVelocity(); } });
+    onUpdate: s => { target = storyProgress(s.progress); vel = s.getVelocity(); } });
   if (!reduce) {
     gsap.utils.toArray('.reveal').forEach(el => gsap.to(el, { opacity: 1, y: 0, ease: 'power2.out',
       scrollTrigger: { trigger: el, start: 'top 85%', end: 'top 45%', scrub: 0.6 } }));
@@ -43,7 +60,7 @@ if (gsap && ST) {
       scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom 30%', scrub: true } });
   }
 } else {
-  addEventListener('scroll', () => { const m = document.documentElement.scrollHeight - innerHeight; target = m > 0 ? scrollY / m : 0; }, { passive: true });
+  addEventListener('scroll', () => { const m = document.documentElement.scrollHeight - innerHeight; target = storyProgress(m > 0 ? scrollY / m : 0); }, { passive: true });
   document.querySelectorAll('.reveal').forEach(el => { el.style.opacity = 1; el.style.transform = 'none'; });
 }
 
@@ -199,7 +216,7 @@ async function start() {
     }
     orbit += dt * BASE_SPEED * (1 + boost * 1.6 + smooth(0.25, 0.6, sp) * 0.8);
 
-    const fin = smooth(0.80, 0.985, sp);
+    const fin = smooth(0.72, 0.97, sp);
     const mid = smooth(0.30, 0.50, sp) * (1 - smooth(0.62, 0.80, sp));
     const R = lerp(lerp(5.2, 6.4, smooth(0.0, 0.3, sp)), 4.6, smooth(0.55, 0.8, sp)) * mobileScale;
     tilt.set(lerp(0.16, 0.42, smooth(0.15, 0.45, sp)) * (1 - fin) + Math.sin(elapsed * .21) * .03, 0, lerp(-0.06, 0.12, smooth(0.5, 0.75, sp)) * (1 - fin));
@@ -216,7 +233,10 @@ async function start() {
       const wave = Math.sin(a * 2 + c.wob + elapsed * .5) * lerp(0.35, 0.9, mid) + ((i % 3) - 1) * 0.9 * mid;
       tmpA.set(Math.cos(a) * R * inner, wave, Math.sin(a) * R * inner).applyEuler(tilt);
       const hr = (aspect < 0.8 ? 2.3 : 4.4), a2 = a * 0.5 + c.phase;
-      tmpB.set(Math.cos(a2) * hr * (aspect < 0.8 ? 1 : 1.45), Math.sin(a2) * hr * (aspect < 0.8 ? 2.1 : 0.82), -3.2 - (i % 3) * 0.9);
+      let oy = Math.sin(a2) * hr * (aspect < 0.8 ? 2.1 : 0.82);
+      if (aspect >= 0.8) { if (oy < -1.9) oy = -4.6 - (oy + 1.9) * 0.45; else if (oy < 0) oy = -1.9 + oy * 0.2; }
+      else { if (oy > -1.2 && oy < 2.0) oy = oy < 0.4 ? -1.7 - (oy + 1.2) * 0.3 : 2.4 + (oy - 0.4) * 0.3; }
+      tmpB.set(Math.cos(a2) * hr * (aspect < 0.8 ? 1 : 1.45), oy, -3.2 - (i % 3) * 0.9);
       c.g.position.lerpVectors(tmpA, tmpB, fin);
       helper.position.copy(c.g.position); helper.lookAt(tmpA.x * 2, tmpA.y * 2, tmpA.z * 2); qOut.copy(helper.quaternion);
       helper.lookAt(camera.position); qCam.copy(helper.quaternion);

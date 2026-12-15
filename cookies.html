@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Informasjonskapsler (cookies) / Cookies — Sidevev</title>
+<meta name="theme-color" content="#030308">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2714%27 fill=%27%238b5cf6%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="legal.css">
+</head>
+<body class="legal-page">
+<div class="nebula" aria-hidden="true"></div>
+<header class="nav">
+  <a class="logo" href="index.html" aria-label="Sidevev home"><span class="mark"></span>SIDEVEV</a>
+  <div class="lang-toggle" role="group" aria-label="Språk / Language"><button type="button" data-lang="nb" aria-pressed="true">Norsk</button><button type="button" data-lang="en" aria-pressed="false">English</button></div>
+</header>
+<main class="legal">
+  <article class="glass legal-doc" data-doc="nb" lang="nb">
+    <h1>Informasjonskapsler (cookies)</h1>
+    <p class="updated">Sist oppdatert: 15. desember 2026</p>
+
+    <h2>1. Bruker vi informasjonskapsler?</h2>
+    <p><strong>Denne nettsiden setter ingen informasjonskapsler (cookies).</strong> Vi bruker heller ikke analyseverktøy, sporingspiksler eller reklame, og vi laster ikke inn skript fra tredjeparter.</p>
+    <h2>2. Lokal lagring i nettleseren</h2>
+    <p>Hvis du sender inn skjemaet «Create your website», lagres det du har skrevet, bare lokalt i nettleseren din (localStorage). Opplysningene sendes ikke til oss eller andre, og de brukes ikke til sporing. Du kan slette dem ved å tømme nettleserdata for denne nettsiden.</p>
+    <h2>3. Hvorfor viser vi ikke et samtykkebanner?</h2>
+    <p>Etter ekomloven § 3-15 kreves samtykke for å lagre eller lese opplysninger på brukerens utstyr, men ikke for lagring som er strengt nødvendig for å levere en tjeneste brukeren selv har bedt om. Siden vi ikke bruker cookies eller sporing, og den lokale lagringen bare skjer når du selv sender skjemaet, viser vi ikke noe samtykkebanner.</p>
+    <h2>4. Hosting</h2>
+    <p>Hostingleverandøren (GitHub Pages) kan behandle tekniske opplysninger, som IP-adresse, når siden lastes. Se <a href="personvern.html">personvernerklæringen</a>.</p>
+    <h2>5. Kontakt</h2>
+    <ul class="co"><li>Behandlingsansvarlig / Controller: <span data-company="name">[Firmanavn]</span></li><li>Org.nr.: <span data-company="orgnr">[Org.nr.]</span></li><li>Adresse / Address: <span data-company="address">[Adresse]</span></li><li>Telefon / Phone: <a data-company-link="phone"><span data-company="phone">[Telefon]</span></a></li><li>E-post / Email: <a data-company-link="email"><span data-company="email">[E-post]</span></a></li></ul>
+  </article>
+  <article class="glass legal-doc" data-doc="en" lang="en" hidden>
+    <h1>Cookies</h1>
+    <p class="updated">Last updated: 15 December 2026</p>
+
+    <h2>1. Do we use cookies?</h2>
+    <p><strong>This website does not set any cookies.</strong> We also do not use analytics tools, tracking pixels or advertising, and we do not load third-party scripts.</p>
+    <h2>2. Local storage in your browser</h2>
+    <p>If you submit the “Create your website” form, what you entered is stored only locally in your browser (localStorage). The data is not sent to us or anyone else and is not used for tracking. You can delete it by clearing browser data for this website.</p>
+    <h2>3. Why is there no consent banner?</h2>
+    <p>Under the Electronic Communications Act (ekomloven) section 3-15, consent is required to store or read information on the user’s device, except for storage that is strictly necessary to provide a service the user has explicitly requested. Since we use no cookies or tracking, and local storage only happens when you submit the form yourself, we do not show a consent banner.</p>
+    <h2>4. Hosting</h2>
+    <p>The hosting provider (GitHub Pages) may process technical data, such as IP addresses, when the page loads. See the <a href="personvern.html">privacy policy</a>.</p>
+    <h2>5. Contact</h2>
+    <ul class="co"><li>Controller: <span data-company="name">[Firmanavn]</span></li><li>Org. no.: <span data-company="orgnr">[Org.nr.]</span></li><li>Address: <span data-company="address">[Adresse]</span></li><li>Phone: <a data-company-link="phone"><span data-company="phone">[Telefon]</span></a></li><li>Email: <a data-company-link="email"><span data-company="email">[E-post]</span></a></li></ul>
+  </article>
+  <nav class="legal-nav" aria-label="Legal"><a href="index.html">← Sidevev</a><a href="personvern.html">Personvern / Privacy</a><a href="vilkar.html">Salgsvilkår / Terms</a><a href="cookies.html">Cookies</a></nav>
+</main>
+<script src="company.js"></script>
+<script>
+(function(){
+  var btns=document.querySelectorAll('.lang-toggle button');
+  function set(l){
+    document.querySelectorAll('[data-doc]').forEach(function(d){d.hidden = d.getAttribute('data-doc')!==l;});
+    btns.forEach(function(b){b.setAttribute('aria-pressed', String(b.dataset.lang===l));});
+    document.documentElement.lang = l;
+    try{history.replaceState(null,'','#'+l);}catch(e){}
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.lang);});});
+  var h=(location.hash||'').slice(1); if(h==='en'||h==='nb') set(h);
+})();
+</script>
+</body>
+</html>
