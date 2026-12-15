@@ -177,3 +177,36 @@ body.no-webgl .fallback{display:grid;position:fixed;inset:0;z-index:1;grid-templ
 .final-title,.final-sub{position:relative}
 .final-title{filter:drop-shadow(0 2px 6px rgba(0,0,0,.95)) drop-shadow(0 10px 40px rgba(0,0,0,.8))}
 .final-sub{padding:6px 18px;border-radius:18px;background:rgba(3,3,10,.55);text-shadow:0 1px 8px rgba(0,0,0,.95)}
+
+/* ---- professional studio refinement (Dec 15) ---- */
+:root{--mut:rgba(232,237,255,.82)}
+.nebula{background:
+ radial-gradient(60vw 50vh at 18% 20%,rgba(59,130,255,.13),transparent 70%),
+ radial-gradient(55vw 55vh at 85% 70%,rgba(139,92,246,.14),transparent 70%),
+ radial-gradient(40vw 30vh at 60% 105%,rgba(232,194,122,.06),transparent 70%),#030308}
+.hero-title,.final-title{font-weight:700;letter-spacing:-.025em}
+.kicker,.step-label{letter-spacing:.26em;font-size:12.5px}
+.lead{max-width:600px}
+.glass{background:linear-gradient(150deg,rgba(16,18,36,.86),rgba(9,10,24,.82));border-color:rgba(255,255,255,.14);box-shadow:0 24px 70px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08);border-radius:20px;padding:34px 36px}
+.glass h2{letter-spacing:-.015em;margin:10px 0 20px}
+.why{gap:18px}
+.why li{border-left-color:rgba(232,194,122,.55)}
+.steps li::before{background:rgba(255,255,255,.06);border:1px solid rgba(232,194,122,.55);color:var(--gold);box-shadow:none}
+.plan{background:rgba(255,255,255,.035)}
+.plan.featured{box-shadow:0 0 0 1px rgba(232,194,122,.25),inset 0 0 24px rgba(139,92,246,.08)}
+.quote-btn.primary{background:linear-gradient(100deg,#355fd6,#6d4fd1);box-shadow:none}
+.mega-btn{background:linear-gradient(100deg,rgba(120,160,255,.9),rgba(232,194,122,.85),rgba(160,130,255,.9));box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 40px rgba(110,90,255,.22);animation:none}
+.mega-btn span{background:linear-gradient(135deg,#0a0b18,#12132a);letter-spacing:.16em}
+.mega-btn span::after{display:none}
+.mark{animation:none;box-shadow:0 0 10px rgba(139,92,246,.4)}
+.best{background:rgba(255,255,255,.035);border-color:rgba(255,255,255,.1)}
+.final-support{letter-spacing:.2em}
+@media (max-width:720px){
+ .glass{padding:24px 20px;background:linear-gradient(150deg,rgba(14,16,32,.93),rgba(8,9,22,.9))}
+ .why b,.steps b{font-size:16.5px}
+ .why span,.steps span,.best,.inc{font-size:15px}
+ .panel-text{font-size:17px}
+ .mega-btn span{letter-spacing:.1em}
+}
+html,body{overflow-x:clip}
+@media (max-width:400px){.nav-cta{white-space:nowrap}.nav{padding-left:16px;padding-right:16px}}

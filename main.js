@@ -124,7 +124,7 @@ async function start() {
   const cards = MAIN.map((k, i) => {
     const g = new THREE.Group();
     const face = new THREE.Mesh(plane, new THREE.MeshBasicMaterial({ map: tex[k], side: THREE.DoubleSide, fog: true }));
-    const glow = new THREE.Mesh(glowGeo, new THREE.MeshBasicMaterial({ map: glowTex, transparent: true, opacity: .55, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+    const glow = new THREE.Mesh(glowGeo, new THREE.MeshBasicMaterial({ map: glowTex, transparent: true, opacity: .38, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
     glow.position.z = -0.02;
     const refl = new THREE.Mesh(plane, new THREE.MeshBasicMaterial({ map: tex[k], alphaMap: fadeTex, transparent: true, opacity: .22, depthWrite: false, side: THREE.DoubleSide }));
     refl.scale.y = -1; refl.position.y = -CH - 0.06;
@@ -159,7 +159,7 @@ async function start() {
   scene.add(field);
 
   /* particles: blue / violet / gold */
-  const PN = isMobile ? 900 : 1800;
+  const PN = isMobile ? 550 : 1100;
   const pp = new Float32Array(PN * 3), pc = new Float32Array(PN * 3);
   const palette = [new THREE.Color('#3b82ff'), new THREE.Color('#8b5cf6'), new THREE.Color('#e8c27a'), new THREE.Color('#9fb6ff')];
   for (let i = 0; i < PN; i++) {
@@ -244,7 +244,7 @@ async function start() {
       const s = lerp(1, aspect < 0.8 ? 0.62 : 0.78, fin) * (1 + 0.1 * Math.sin(elapsed * .7 + c.wob));
       c.g.scale.setScalar(s);
       c.face.material.color.setScalar(lerp(1, 0.5, fin)); c.refl.material.opacity = 0.22 * (1 - fin);
-      c.glow.material.opacity = 0.42 + 0.25 * fin + 0.12 * Math.sin(elapsed * 1.3 + c.wob);
+      c.glow.material.opacity = 0.28 + 0.16 * fin + 0.06 * Math.sin(elapsed * 1.3 + c.wob);
     }
     field.rotation.y = orbit * 0.18 + sp * 1.2;
     field.position.y = lerp(4, -4, sp);
